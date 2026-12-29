@@ -4,6 +4,9 @@
 <meta name="description" content="A planning tool by Arjun Pandian that matches an investment mix to a goal, timeline and loss limit, then tests it with 5,000 simulations on US market returns.">
 <meta property="og:title" content="Client Portfolio Planner | Arjun Pandian">
 <meta property="og:description" content="Matches an investment mix to a goal, timeline and loss limit, then tests it with 5,000 simulations.">
+<meta property="og:url" content="https://arjunkpandian.github.io/">
+<meta property="og:image" content="https://arjunkpandian.github.io/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300633b'/%3E%3Cpath d='M7 22l6-7 5 4 7-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
@@ -41,12 +44,25 @@ footer{background:var(--band);color:var(--on);padding:26px 0}footer p{max-width:
 @media(max-width:820px){.app{grid-template-columns:1fr}form,.mix,.pad{padding:22px 20px}.tabs{padding:18px 20px 0}.kp{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){table{font-size:14px}.scroll table{min-width:560px}.scroll .name{position:sticky;left:0;background:var(--bg);width:120px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{background:#063b27;color:#fff;border-color:#ffffff2e}
+header{background:#063b27;color:#fff;padding:52px 0 118px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;letter-spacing:-.035em}.hero p{font-size:18px;margin:20px 0 26px;max-width:46ch;color:#d8efe3}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:8px;background:#ffd24a;color:#0b0b10;font-weight:600;text-decoration:none}.cta:hover{background:#ffe08a}
+header :focus-visible,nav :focus-visible{outline-color:#ffd24a}
+#paths path{fill:none;stroke-width:1.6;stroke-linejoin:round}#paths .hit{stroke:#5fe3a8;opacity:.6}#paths .miss{stroke:#ffd24a;opacity:.55}#paths line{stroke:#fff;stroke-width:2;stroke-dasharray:8 7}#paths text{fill:#fff;font-size:20px;font-weight:600}
+#paths.go path{stroke-dasharray:1;animation:grow 1.8s ease-out}@keyframes grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hero #hc{font-size:15px;margin:12px 0 0;max-width:none}
+.app{width:min(1240px,100% - 32px);margin:-66px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px #03201633;scroll-margin-top:16px}
+#finding{padding:64px 0;border-top:1px solid var(--line)}#finding .two{align-items:center;gap:48px}#finding h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}#finding svg{max-width:480px}#finding text{font-size:15px}
+.lower{padding-top:60px;padding-bottom:60px}.lower h2,#about h2{font-size:28px;margin-bottom:14px}
+@media(max-width:820px){header{padding:34px 0 100px}.hero{grid-template-columns:1fr;gap:30px}}
 </style></head><body>
-<nav aria-label="Main"><div class="w"><a href="#top"><b>Arjun Pandian</b></a><div><a href="#how">How it works</a><a href="#about">About</a><a href="https://www.linkedin.com/in/arjunpandian">LinkedIn</a></div></div></nav>
+<nav aria-label="Main"><div class="w"><a href="#top"><b>Arjun Pandian</b></a><div><a href="#how">How it works</a><a href="#finding">Finding</a><a href="#about">About</a><a href="https://www.linkedin.com/in/arjunpandian">LinkedIn</a></div></div></nav>
 <main>
-<header id="top"><div class="w"><h1>Client portfolio planner</h1><p>Matches a mix to a client’s goal and loss limit, then runs 5,000 simulations on real US returns. All dollar amounts are in today’s money.</p></div></header>
-<div class="app"><form id="f">
-<small>Starts with a made-up sample client.</small>
+<header id="top"><div class="w hero"><div><h1>See if your plan reaches its goal</h1><p>My client portfolio planner matches an investment mix to a goal, a timeline and a loss limit, then tests it 5,000 times on 30 years of real US returns.</p><a class="cta" href="#planner">Try the planner</a></div><div><svg id="paths" viewBox="0 0 600 340" role="img" aria-labelledby="hc"></svg><p id="hc"></p></div></div></header>
+<div class="app" id="planner"><form id="f">
+<small>Starts with a made-up sample client. All dollar amounts are in today’s money.</small>
 <div class="duo"><label for="start">Savings ($)<input id="start" type="number" inputmode="numeric" min="0" step="1000" value="50000"></label>
 <label for="add">Yearly add ($)<input id="add" type="number" inputmode="numeric" min="0" step="500" value="6000"></label></div>
 <label for="goal">Goal ($)<input id="goal" type="number" inputmode="numeric" min="0" step="1000" value="150000"></label>
@@ -69,6 +85,8 @@ footer{background:var(--band);color:var(--on);padding:26px 0}footer p{max-width:
 </div></div>
 <div class="w lower"><section><h2>Client summary</h2><p id="note"></p><button type="button" id="copy">Copy summary</button></section>
 <section id="how"><h2>How it works</h2><ol><li><b>Suggested mix.</b> The timeline sets the stock and bond split: 20% stocks up to 3 years, 40% up to 6, 60% up to 14, then 80%. Treasury bills are added 5% at a time until the worst year since 1996 fits the loss limit.</li><li><b>Simulation.</b> Each of 5,000 paths draws whole years at random from the chosen history, so assets keep the way they moved together that year.</li><li><b>Share of risk.</b> An asset’s weight times its covariance with the portfolio, divided by portfolio variance.</li><li><b>Savings needed.</b> The yearly amount that reaches the goal in 80% of paths.</li></ol></section></div>
+<section id="finding"><div class="w two"><div><h2>The “best” portfolio finished last</h2><p>For the study behind this tool, six portfolios were set using 1996–2015 returns, then tested on 2016–2025. The optimizer’s pick fell from first to last. A plain 60/40 mix of stocks and bonds rose from fifth to second.</p><p>The main reason is that bonds stopped cushioning stock losses. That’s why the planner lets you switch market histories. Ten test years is still a small sample.</p></div>
+<svg viewBox="0 0 400 270" role="img" aria-label="Sharpe ratio, 1996 to 2015 versus 2016 to 2025. Optimizer’s pick: 1.18, then 0.30. 60/40 mix: 0.61, then 0.65."><text x="0" y="16" style="font-weight:600">Sharpe ratio (return for risk)</text><path d="M60 61L250 202" fill="none" stroke="var(--bad)" stroke-width="4"/><path d="M60 152L250 146" fill="none" stroke="var(--g)" stroke-width="4"/><circle cx="60" cy="61" r="6" fill="var(--bad)"/><circle cx="250" cy="202" r="6" fill="var(--bad)"/><circle cx="60" cy="152" r="6" fill="var(--g)"/><circle cx="250" cy="146" r="6" fill="var(--g)"/><text x="46" y="66" text-anchor="end">1.18</text><text x="46" y="157" text-anchor="end">0.61</text><text x="264" y="151">0.65 60/40 mix</text><text x="264" y="207">0.30 Optimizer</text><text x="60" y="258" text-anchor="middle">1996–2015</text><text x="250" y="258" text-anchor="middle">2016–2025</text></svg></div></section>
 <section id="about"><div class="w"><h2>About this project</h2><p>I’m Arjun Pandian, a sophomore finance major at the University of Tampa’s John H. Sykes College of Business.</p><p>My goal with this project was to better understand how portfolios work and potentially help people get clear on their own financial goals.</p><p><a href="https://www.linkedin.com/in/arjunpandian">Connect with me on LinkedIn</a></p></div></section>
 </main>
 <footer><div class="w"><p>Data: Aswath Damodaran, NYU Stern, <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">historical returns</a>, updated January 5, 2026. Maximum Sharpe weights come from my study, When optimal portfolios break, using 1996–2015 data.</p><p>Limits: 30 years is a short history, drawing years at random ignores multi-year trends, taxes are left out, and future losses can be larger. Educational prototype, not investment advice.</p><p>Built with AI assistance.</p></div></footer>
@@ -121,7 +139,13 @@ function draw(){const c={start:num('start'),add:num('add'),goal:num('goal'),yrs:
  const a=num('ss')/100,b=num('sb')/100,g=num('sg')/100,z=(1+dot(w,[a,a,b,b,g,0]))*(1-c.fee)-1;$('oss').value=pc(a,0);$('osb').value=pc(b,0);$('osg').value=pc(g,0);
  $('sr').innerHTML=`<span class="num" style="font-size:32px;display:block">${pc(z)}</span>${usd(c.start)} would become ${usd(c.start*(1+z))}. That is ${z>=-c.loss?'within':'<b class="no">beyond</b>'} the ${pc(-c.loss,0)} limit.`;
  last=`${nm}: ${w.map((x,i)=>x>.001?pc(x,0)+' '+A[i].toLowerCase().replace('treasury','Treasury'):'').filter(Boolean).join(', ')}.\n\nGoal: ${usd(c.goal)} in ${yr(c.yrs)}, starting with ${usd(c.start)} and adding ${usd(c.add)} a year, in today’s money. Assumes ${pc(c.infl)} inflation and a ${pc(c.fee,2)} fee${c.glide?', with a move toward Treasury bills in the final 5 years':''}.\n\nThe plan reached the goal in ${per}% of 5,000 simulations. ${act}\n\nWorst year since 1996: ${pc(s.w)} in ${s.wy}, ${ok?'within':'beyond'} the client’s ${pc(-c.loss,0)} limit.`;$('note').textContent=last;
- if(tab==0)fan(m.fan,c);cur=[m.fan,c];try{localStorage.setItem('planner1',JSON.stringify(get()))}catch{}}
+ hero(w,c);if(tab==0)fan(m.fan,c);cur=[m.fan,c];try{localStorage.setItem('planner1',JSON.stringify(get()))}catch{}}
+/* header chart: the first 70 of the same 5,000 simulated paths */
+function hero(w,c){const n=c.yrs,[a,b]=HR[c.hist],ps=[];for(let p=0;p<70;p++){let v=c.start;const l=[v];for(let t=0;t<n;t++){const d=D[a+Math.floor(U[p*Y+t]*(b-a))],h=gl(t,n,c.glide);v=v*(1+dot(w,d)*(1-h)+d[5]*h)*(1-c.fee)/(1+c.infl)+c.add;l.push(v)}ps.push(l)}
+ const top=Math.max(...ps.flat(),c.goal,1)*1.03,y=v=>330-v/top*320,gy=y(c.goal),ok=l=>l[n]>=c.goal;
+ $('paths').classList.toggle('go',!cur);
+ $('paths').innerHTML=ps.sort((p,q)=>ok(p)-ok(q)).map(l=>`<path pathLength="1" class="${ok(l)?'hit':'miss'}" d="${l.map((v,t)=>(t?'L':'M')+(t/n*600).toFixed(1)+' '+y(v).toFixed(1)).join('')}"/>`).join('')+`<line x1="0" x2="600" y1="${gy}" y2="${gy}"/><text x="0" y="${gy<30?gy+26:gy-10}">Goal ${k(c.goal)}</text>`;
+ $('hc').textContent=`70 of the 5,000 simulated futures for the plan below. Green lines reach ${k(c.goal)} by year ${n}. Gold lines fall short.`}
 function fan(P,c){const e=$('fan'),W=e.clientWidth,H=310,R=112,n=c.yrs,top=Math.max(...P.map(p=>p[2]),c.goal,1)*1.04,x=t=>t/n*(W-R),y=v=>H-28-v/top*(H-44),ln=(j)=>P.map((p,t)=>(t?'L':'M')+x(t)+' '+y(p[j])).join('');
  const back=P.map((p,t)=>'L'+x(t)+' '+y(p[0])).reverse().join(''),E=P[n];let L=[['Good',E[2]],['Middle',E[1],1],['Poor',E[0]]].map(([a,v,b])=>({a,v,b,y:y(v)}));for(let i=1;i<3;i++)L[i].y=Math.max(L[i].y,L[i-1].y+20);for(let i=2;i>=0;i--)L[i].y=Math.min(L[i].y,H-30-(2-i)*20);const gy=y(c.goal);
  e.innerHTML=`<path d="${ln(2)}${back}Z" fill="var(--g)" opacity=".18"/><path d="${ln(1)}" fill="none" stroke="var(--g)" stroke-width="4"/><line x1="0" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="0" y="${gy<24?gy+18:gy-8}" style="font-weight:600">Goal ${k(c.goal)}</text>`+L.map(l=>`<text x="${W-R+10}" y="${l.y+5}" ${l.b?'style="font-weight:600;fill:var(--g)"':''}>${l.a} ${k(l.v)}</text>`).join('')+`<line x1="0" x2="${W-R}" y1="${H-28}" y2="${H-28}" stroke="var(--line)"/><text x="0" y="${H-8}">Today</text><text x="${W-R}" y="${H-8}" text-anchor="end">Year ${n}</text>`}
